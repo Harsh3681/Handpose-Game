@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandPose Tank Game — v8 (Dense Concave Cradle)</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { --bg:#0e0f12; --fg:#e7e7ea; --glass:rgba(20,22,28,.65); --accent:#76f7c5; }
+    html, body { height: 100%; margin: 0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+    #wrap { display:flex; align-items:center; justify-content:center; min-height:100%; }
+    canvas { border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    #hud { position: fixed; top: 12px; left: 12px; background: var(--glass); padding: 10px 12px; border-radius: 10px; backdrop-filter: blur(6px); }
+    #hud b { color: var(--accent); }
+    button { background:#1b1d25; color:var(--fg); border:1px solid rgba(255,255,255,.1); padding:8px 12px; border-radius:10px; cursor:pointer; }
+    button:hover { background:#252733; }
+    /* Rules overlay */
+    #rulesCard { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,.45); }
+    #rulesInner { width: min(540px, calc(100% - 32px)); background: var(--glass); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:18px 18px 14px; backdrop-filter: blur(8px); }
+    #rulesInner h2 { margin: 0 0 8px; color: var(--accent); }
+    #rulesInner ul { margin: 8px 0 12px 18px; }
+    #rulesInner code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; }
+    .btnRow { display:flex; gap:10px; justify-content:flex-end; }
+  </style>
+
+  <!-- Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/addons/p5.sound.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ml5@latest/dist/ml5.min.js"></script>
+
+  <!-- Game -->
+  <script src="src/globals.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/hand-input.js"></script>
+  <script src="src/sketch.js"></script>
+</head>
+<body>
+  <div id="wrap"></div>
+
+  <div id="hud">
+    <div><b>HandPose Tank Game</b> — dense concave thumb–index cradle • open-top tank</div>
+    <div id="stats">Score: 0 | Missed: 0/0 | In Tank: 0/0</div>
+    <div style="margin-top:6px">
+      <button id="btnStart">Start</button>
+      <button id="btnPause">Pause</button>
+      <button id="btnRestart">Restart</button>
+      <label style="margin-left:10px; font-size:12px"><input type="checkbox" id="dbg" checked/> Debug overlay</label>
+    </div>
+  </div>
+
+  <div id="rulesCard">
+    <div id="rulesInner">
+      <h2>How to Play</h2>
+      <p>Your <b>thumb + index</b> create a dense, concave bead chain that cradles balls. Guide them into the <b>open-top tank</b> on the right.</p>
+      <ul>
+        <li>🎯 <b>Win</b>: put <code id="targetVal">15</code> balls in the tank.</li>
+        <li>💔 <b>Lose</b>: miss more than <code id="missVal">8</code> balls.</li>
+      </ul>
+      <div class="btnRow"><button id="btnRulesOK">Got it</button></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('btnRulesOK').onclick = () => {
+      document.getElementById('rulesCard').style.display = 'none';
+    };
+  </script>
+</body>
+</html>
